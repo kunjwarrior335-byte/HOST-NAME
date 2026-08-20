@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Hosting Plans — CloudFlow</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="min-h-screen text-slate-100 bg-[#0B1220] transition-colors duration-300 overflow-x-hidden bg-subtle-grid select-none">
+
+    <!-- Hamburger Overlay -->
+    <div id="hamburger-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+    <!-- Hamburger Sidebar Drawer (Solid premium blue, slides from left) -->
+    <div id="hamburger-sidebar" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#16213E] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between py-6 px-5 border-r border-[#243454]">
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-6 border-b border-[#243454]">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg">
+              <span class="font-bold text-base text-white">C</span>
+            </div>
+            <span class="font-bold text-lg text-white tracking-tight">CloudFlow</span>
+          </div>
+          <button id="hamburger-close" class="text-slate-400 hover:text-white transition duration-300">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="space-y-2">
+          <!-- Overview -->
+          <a 
+            href="/admin.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-dashboard"
+          >
+            <i data-lucide="layout-dashboard" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Overview</span>
+          </a>
+
+          <!-- Orders -->
+          <a 
+            href="/admin-orders.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-orders"
+          >
+            <i data-lucide="shopping-cart" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Orders</span>
+          </a>
+
+          <!-- Create Plan -->
+          <a 
+            href="/admin-plans.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-blue-500/30 bg-blue-600/20 text-white text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-plans"
+          >
+            <i data-lucide="plus" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Create Plan</span>
+          </a>
+
+          <!-- Categories -->
+          <a 
+            href="/admin-categories.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-categories"
+          >
+            <i data-lucide="folder-kanban" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Categories</span>
+          </a>
+
+          <!-- Users -->
+          <a 
+            href="/admin-users.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-users"
+          >
+            <i data-lucide="users" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Users</span>
+          </a>
+
+          <!-- Coupons -->
+          <a 
+            href="/admin-coupons.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-coupons"
+          >
+            <i data-lucide="tag" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Coupons</span>
+          </a>
+
+          <!-- Settings -->
+          <a 
+            href="/admin-settings.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-settings"
+          >
+            <i data-lucide="settings" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-6 border-t border-[#243454]">
+        <a 
+          href="/dashboard.html" 
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 font-bold text-xs transition duration-300 border border-blue-500/10"
+        >
+          <i data-lucide="server" class="w-4.5 h-4.5"></i>
+          <span>User Dashboard</span>
+        </a>
+        <a 
+          href="/logout.html" 
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-rose-500/10 hover:text-rose-400 text-sm font-semibold border border-transparent transition-all duration-300"
+        >
+          <i data-lucide="log-out" class="w-4.5 h-4.5"></i>
+          <span>Logout Account</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Wrapper (Vertical Flow) -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+      
+      <!-- Fixed Top Navigation Bar -->
+      <nav class="sticky top-0 w-full border-b border-[#243454] bg-[#0B1220]/90 backdrop-blur-md py-4 z-30 transition-all">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+            <!-- THREE-LINE Hamburger button -->
+            <button id="hamburger-btn" class="w-9 h-9 rounded-lg bg-[#16213E] border border-[#243454] flex items-center justify-center text-slate-400 hover:text-white transition duration-300">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Logo & Brand Name -->
+            <a href="/admin.html" class="flex items-center gap-3 group">
+              <div id="logo-badge" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+                <span id="logo-char" class="font-extrabold text-xl text-white tracking-tighter">C</span>
+              </div>
+              <div>
+                <span id="site-name" class="font-bold text-lg tracking-tight text-white block">CloudFlow</span>
+                <span id="site-tagline" class="text-[9px] text-[#60a5fa] font-mono tracking-widest uppercase block -mt-1">Admin Panel</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Controls, notification trigger, avatar -->
+          <div class="flex items-center gap-4">
+
+            <!-- User Profile Avatar Card -->
+            <div class="flex items-center gap-3 border-l border-[#243454] pl-4">
+              <div class="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/30 text-[#60a5fa] flex items-center justify-center font-bold text-sm">
+                A
+              </div>
+              <div class="hidden sm:block text-left">
+                <span id="header-admin-name" class="text-xs font-bold text-white block leading-tight">Administrator</span>
+                <span id="header-admin-email" class="text-[9px] text-[#60a5fa] font-mono block leading-none">admin@gmail.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Stage Container -->
+      <main class="flex-grow max-w-7xl w-full mx-auto p-6 md:p-8 flex flex-col min-w-0">
+        
+        <!-- Content Page Area -->
+        <div class="flex-grow p-0 relative space-y-8">
+          
+          <!-- Banner Title -->
+          <div>
+            <h1 class="text-2xl font-bold text-white tracking-tight">Deploy Custom Hosting Plan</h1>
+            <p class="text-slate-400 text-xs mt-1">Configure virtual machine sizes, categories, localized pricing currency, spec sheets, and active features.</p>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+            
+            <!-- Left 2 cols: Create Plan Form -->
+            <form id="create-plan-form" class="xl:col-span-2 premium-card p-6 md:p-8 border-[#243454] space-y-6">
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Plan Name -->
+                <div class="space-y-1.5">
+                  <label for="plan-name" class="text-xs font-semibold text-slate-300 uppercase block">Plan Name / Badge</label>
+                  <input 
+                    type="text" 
+                    id="plan-name" 
+                    placeholder="e.g. Enterprise Xeon Fleet"
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white text-sm"
+                  />
+                </div>
+
+                <!-- Category -->
+                <div class="space-y-1.5">
+                  <label for="plan-category" class="text-xs font-semibold text-slate-300 uppercase block">Cluster Category</label>
+                  <select 
+                    id="plan-category" 
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white text-sm"
+                  >
+                    <option value="" disabled selected>Select active category</option>
+                    <!-- Dynamically populated -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Price -->
+                <div class="space-y-1.5">
+                  <label for="plan-price" class="text-xs font-semibold text-slate-300 uppercase block">Price per Month</label>
+                  <input 
+                    type="number" 
+                    step="0.01" 
+                    id="plan-price" 
+                    placeholder="e.g. 49.99"
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white text-sm"
+                  />
+                </div>
+
+                <!-- Searchable Currency Dropdown -->
+                <div class="space-y-1.5 relative">
+                  <label class="text-xs font-semibold text-slate-300 uppercase block">Search & Select Currency</label>
+                  
+                  <div class="relative">
+                    <button 
+                      type="button" 
+                      id="currency-dropdown-btn"
+                      class="w-full px-4 py-2.5 premium-input text-white text-sm text-left flex justify-between items-center"
+                    >
+                      <span id="selected-currency-label" class="truncate">Select World Currency</span>
+                      <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                    </button>
+                    
+                    <!-- Hidden input to save currency code -->
+                    <input type="hidden" id="plan-currency" value="USD" />
+                    <input type="hidden" id="plan-currency-symbol" value="$" />
+
+                    <!-- Floating searchable dropdown panel -->
+                    <div id="currency-search-panel" class="hidden absolute top-full left-0 right-0 mt-2 p-3 rounded-xl bg-[#16213E] border border-[#243454] shadow-2xl z-40 space-y-2">
+                      <div class="relative font-sans">
+                        <span class="absolute inset-y-0 left-3 flex items-center text-slate-500">
+                          <i data-lucide="search" class="w-3.5 h-3.5"></i>
+                        </span>
+                        <input 
+                          type="text" 
+                          id="currency-search-input"
+                          placeholder="Search Country, Symbol or Code..."
+                          class="w-full pl-9 pr-4 py-1.5 rounded-lg bg-[#0F172A] border border-[#243454] text-xs text-white outline-none focus:border-blue-500/50"
+                        />
+                      </div>
+                      <div id="currency-list-container" class="max-h-48 overflow-y-auto space-y-0.5 divide-y divide-[#243454]/30 pr-1 text-xs">
+                        <!-- Loaded by JS -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Image Input -->
+              <div class="space-y-3">
+                <label class="text-xs font-semibold text-slate-300 uppercase block">Plan Graphic Identity</label>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- URL Option -->
+                  <div class="space-y-1">
+                    <span class="text-[10px] text-slate-400 block font-medium">Static Image URL</span>
+                    <input 
+                      type="url" 
+                      id="plan-image-url" 
+                      placeholder="e.g. https://images.unsplash.com/..."
+                      class="w-full px-4 py-2.5 premium-input text-white text-sm"
+                    />
+                  </div>
+                  <!-- Local File Upload Option -->
+                  <div class="space-y-1">
+                    <span class="text-[10px] text-slate-400 block font-medium">Or Upload Local Image</span>
+                    <div class="relative w-full">
+                      <input 
+                        type="file" 
+                        id="plan-image-file" 
+                        accept="image/*"
+                        class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                      />
+                      <div class="w-full px-4 py-2.5 premium-input text-slate-400 text-sm flex items-center justify-between pointer-events-none">
+                        <span id="file-upload-label" class="truncate">Choose visual file...</span>
+                        <i data-lucide="upload-cloud" class="w-4 h-4 shrink-0 text-slate-500"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <div class="space-y-1.5">
+                <label for="plan-description" class="text-xs font-semibold text-slate-300 uppercase block">Short Slogan / Description</label>
+                <textarea 
+                  id="plan-description" 
+                  rows="2"
+                  placeholder="Short marketing outline summarizing the purpose of this cluster..."
+                  required
+                  class="w-full px-4 py-2.5 premium-input text-white text-sm resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Specs & Features -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Hardware Specs -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs font-semibold text-slate-300 uppercase block">Hardware Specifications</label>
+                    <span class="text-[9px] text-slate-500 italic font-mono">One per line</span>
+                  </div>
+                  <textarea 
+                    id="plan-specifications" 
+                    rows="4"
+                    placeholder="e.g.&#10;16 vCPU Intel Xeon Scalable&#10;64 GB DDR4 ECC RAM&#10;500 GB NVMe Gen4 SSD&#10;10 Gbps Unmetered Port"
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white font-mono text-xs"
+                  ></textarea>
+                </div>
+
+                <!-- Features -->
+                <div class="space-y-1.5">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs font-semibold text-slate-300 uppercase block">Included Premium Features</label>
+                    <span class="text-[9px] text-slate-500 italic font-mono">One per line</span>
+                  </div>
+                  <textarea 
+                    id="plan-features" 
+                    rows="4"
+                    placeholder="e.g.&#10;Enterprise-Grade DDoS Shield&#10;Instant Automated Daily Backups&#10;Premium Pterodactyl Multi-Node Access&#10;99.99% Guaranteed SLA Uptime"
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white font-mono text-xs"
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Submit button -->
+              <button 
+                type="submit"
+                class="w-full py-4 btn-primary text-sm flex items-center justify-center gap-2 shadow-blue-500/10"
+              >
+                <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                <span>Publish Hosting Template</span>
+              </button>
+
+            </form>
+
+            <!-- Right 1 col: Live Preview Card -->
+            <div class="premium-card p-6 border-[#243454] sticky top-6 space-y-4">
+              <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider font-mono">Live Template Preview</h3>
+              
+              <!-- Plan Card mock -->
+              <div class="rounded-2xl border border-[#243454] bg-[#0F172A] overflow-hidden flex flex-col h-full min-h-[380px] justify-between shadow-lg">
+                <div class="h-36 relative bg-[#111827] flex items-center justify-center text-slate-600 overflow-hidden" id="preview-image-container">
+                  <i data-lucide="server" class="w-12 h-12 text-slate-700"></i>
+                  <!-- Dynamically filled image -->
+                </div>
+                
+                <div class="p-5 flex-grow space-y-4">
+                  <div>
+                    <span id="preview-category" class="text-[9px] font-bold text-blue-400 font-mono tracking-widest uppercase block">CATEGORY</span>
+                    <h4 id="preview-name" class="text-lg font-bold text-white mt-0.5 tracking-tight">Enterprise Virtual Machine</h4>
+                    <p id="preview-description" class="text-slate-400 text-xs line-clamp-2 mt-1.5 leading-relaxed">Cluster template outline...</p>
+                  </div>
+
+                  <!-- Spec blocks -->
+                  <div class="pt-3 border-t border-[#243454]/50">
+                    <span class="text-[9px] text-slate-500 uppercase font-bold tracking-wider font-mono block">Node Configuration</span>
+                    <ul id="preview-specs-list" class="text-[11px] text-slate-300 space-y-1 mt-2 font-mono">
+                      <li class="flex items-center gap-1.5"><span class="w-1 h-1 rounded-full bg-slate-700"></span>Specs will list here</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="p-5 border-t border-[#243454]/50 bg-[#0B1220]/60 flex items-center justify-between">
+                  <div>
+                    <span class="text-[10px] text-slate-500 leading-none block">Starting From</span>
+                    <span id="preview-price" class="text-lg font-bold text-blue-400 mt-1 tracking-tight">$0.00<span class="text-[10px] text-slate-500 font-normal">/mo</span></span>
+                  </div>
+                  <button type="button" disabled class="px-3.5 py-1.5 rounded-lg bg-blue-600/10 border border-blue-500/10 text-blue-400 text-[10px] font-bold cursor-not-allowed">Deploy Node</button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Manage Current Plans Grid -->
+          <div class="premium-card p-6 border-[#243454] space-y-6">
+            <h3 class="font-bold text-white text-base">Active Registered Hosting Templates</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" id="active-plans-grid">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+
+    <!-- Script Entrypoint -->
+    <script type="module" src="/src/admin-plans.ts"></script>
+  </body>
+</html>

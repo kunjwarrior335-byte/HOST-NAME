@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logout — CloudFlow</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="relative min-h-screen text-slate-100 bg-[#0B1220] flex items-center justify-center p-6 transition-colors duration-300 overflow-x-hidden bg-subtle-grid">
+
+    <!-- Logout Box -->
+    <main id="logout-card" class="relative z-10 w-full max-w-sm text-center">
+      
+      <!-- Premium Solid Card -->
+      <div class="premium-card p-8 md:p-10 shadow-2xl relative overflow-hidden border-[#243454]">
+        
+        <!-- Subtle blue glow top accent -->
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
+
+        <!-- Logout symbol container -->
+        <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/10 animate-pulse">
+          <i data-lucide="log-out" class="w-8 h-8"></i>
+        </div>
+
+        <h1 class="text-xl md:text-2xl font-bold text-white">Disconnect Session</h1>
+        <p class="text-slate-400 text-sm mt-2.5 leading-relaxed">
+          Are you sure you want to log out of your virtualization session? This will clear all active security tokens from this browser.
+        </p>
+
+        <!-- Buttons row -->
+        <div class="space-y-3 mt-8">
+          <button 
+            type="button" 
+            id="confirm-logout"
+            class="w-full py-3.5 btn-primary text-sm shadow-blue-500/20"
+          >
+            Yes, Disconnect Node
+          </button>
+          
+          <button 
+            type="button" 
+            id="cancel-logout"
+            class="w-full py-3.5 rounded-xl bg-[#0F172A] hover:bg-[#16213E] border border-[#243454] text-slate-300 text-xs font-semibold transition duration-300 flex items-center justify-center gap-2"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Cancel, Go Back
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <script type="module" src="/src/logout.ts"></script>
+  </body>
+</html>

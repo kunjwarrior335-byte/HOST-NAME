@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CloudFlow — Next-Gen Enterprise Cloud Hosting</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="relative min-h-screen text-slate-100 bg-[#0B1220] transition-colors duration-300 overflow-x-hidden bg-subtle-grid select-none">
+    
+    <!-- Hamburger Overlay -->
+    <div id="hamburger-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+    <!-- Hamburger Sidebar Drawer (Solid premium blue, slides from left) -->
+    <div id="hamburger-sidebar" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#16213E] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between py-6 px-5 border-r border-[#243454]">
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-6 border-b border-[#243454]">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-md">
+              <span class="font-bold text-base text-white">C</span>
+            </div>
+            <span class="font-bold text-lg text-white tracking-tight">CloudFlow</span>
+          </div>
+          <button id="hamburger-close" class="text-slate-400 hover:text-white transition duration-300">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="space-y-2">
+          <a href="/index.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#243454] text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300">
+            <i data-lucide="home" class="w-5 h-5 text-[#60a5fa]"></i>
+            <span>Home</span>
+          </a>
+          <a href="/index.html#features" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#243454] text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300">
+            <i data-lucide="zap" class="w-5 h-5 text-[#60a5fa]"></i>
+            <span>Features</span>
+          </a>
+          <a href="/index.html#plans" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#243454] text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300">
+            <i data-lucide="server" class="w-5 h-5 text-[#60a5fa]"></i>
+            <span>Hosting Plans</span>
+          </a>
+          <a href="/index.html#faq" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#243454] text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300">
+            <i data-lucide="help-circle" class="w-5 h-5 text-[#60a5fa]"></i>
+            <span>FAQ</span>
+          </a>
+          
+          <div class="pt-4 border-t border-[#243454] mt-4 space-y-2">
+            <a href="/dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#243454] text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300">
+              <i data-lucide="layout-dashboard" class="w-5 h-5 text-[#60a5fa]"></i>
+              <span>User Dashboard</span>
+            </a>
+            <a href="/admin.html" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-[#243454] text-sm font-semibold text-slate-300 hover:text-white transition-all duration-300">
+              <i data-lucide="shield" class="w-5 h-5 text-[#60a5fa]"></i>
+              <span>Admin Panel</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-6 border-t border-[#243454]">
+        <a href="/login.html" class="block w-full py-3 text-center rounded-xl bg-[#243454] text-slate-200 hover:text-white font-medium hover:bg-[#354E7E] transition duration-300 text-sm">
+          Login
+        </a>
+        <a href="/register.html" class="block w-full py-3 text-center rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 text-white font-semibold hover:from-blue-500 hover:to-blue-400 transition duration-300 text-sm shadow-lg shadow-blue-500/20">
+          Register
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Wrapper -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+      
+      <!-- Top Navigation -->
+      <nav class="sticky top-0 w-full border-b border-[#243454] bg-[#0B1220]/90 backdrop-blur-md py-4 z-30 transition-all">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          
+          <!-- Logo & Brand Name -->
+          <div class="flex items-center gap-4">
+            <a href="/index.html" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+                <span class="font-extrabold text-xl text-white tracking-tighter">C</span>
+              </div>
+              <div>
+                <span class="font-bold text-lg tracking-tight text-white block">CloudFlow</span>
+                <span class="text-[9px] text-[#60a5fa] font-mono tracking-widest uppercase block -mt-1">Enterprise Cloud</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Nav Links (Desktop) -->
+          <div class="hidden md:flex items-center gap-8">
+            <a href="#features" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300">Features</a>
+            <a href="#plans" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300">Hosting Plans</a>
+            <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300">FAQ</a>
+            <a href="/admin.html" class="text-sm font-semibold text-blue-400 hover:text-blue-300 transition duration-300 flex items-center gap-1.5">
+              Admin Panel
+              <span class="px-1.5 py-0.5 rounded text-[8px] bg-blue-500/10 border border-blue-500/20 text-blue-300 uppercase">SYS</span>
+            </a>
+          </div>
+
+          <!-- Right side actions & Menu Button on right -->
+          <div class="flex items-center gap-4">
+            <!-- Custom Dynamic Auth Container -->
+            <div id="auth-nav" class="hidden sm:flex items-center gap-3">
+              <a href="/login.html" class="text-sm font-medium text-slate-300 hover:text-white transition duration-300 px-4 py-2">Login</a>
+              <a href="/register.html" class="btn-primary px-5 py-2.5 text-sm">Register</a>
+            </div>
+
+            <!-- Profile / Notify Triggers -->
+            <button class="w-9 h-9 rounded-lg bg-[#16213E] border border-[#243454] flex items-center justify-center text-slate-400 hover:text-white transition duration-300 relative" onclick="window.location.href='/dashboard.html?tab=notifications'">
+              <span class="absolute top-2 right-2 w-2 h-2 bg-blue-500 rounded-full"></span>
+              <i data-lucide="bell" class="w-4.5 h-4.5"></i>
+            </button>
+            
+            <!-- Hamburger menu trigger on top right -->
+            <button id="hamburger-btn" class="w-9 h-9 rounded-lg bg-[#16213E] border border-[#243454] flex items-center justify-center text-slate-400 hover:text-white transition duration-300">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="relative overflow-hidden py-20 lg:py-32 border-b border-[#243454]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-8 text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs text-[#60a5fa]">
+              <span class="flex h-2 w-2 rounded-full bg-blue-500 animate-ping"></span>
+              <span>Ultra-reliable Enterprise Cloud Platform</span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Enterprise Cloud Hosting <br/>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-[#60a5fa]">Engineered for Scale</span>
+            </h1>
+
+            <p class="text-slate-400 text-lg max-w-xl leading-relaxed">
+              Experience robust, high-performance, and secure virtual server clusters. Deploy your database clusters, applications, and web apps with instant configuration and active node reliability.
+            </p>
+
+            <!-- CTA controls -->
+            <div id="hero-buttons" class="flex flex-col sm:flex-row gap-4 pt-4">
+              <a href="/register.html" class="btn-primary px-8 py-4 flex items-center justify-center gap-2 text-base">
+                Get Started
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </a>
+              <a href="/login.html" class="px-8 py-4 rounded-xl bg-[#16213E] hover:bg-[#1D2A4A] border border-[#243454] hover:border-blue-500/30 text-slate-200 hover:text-white font-medium transition duration-300 text-center flex items-center justify-center">
+                Access Dashboard
+              </a>
+            </div>
+          </div>
+
+          <!-- Hosting Illustration Box -->
+          <div class="lg:col-span-5 flex justify-center relative">
+            <div class="w-full max-w-md bg-[#16213E] border border-[#243454] rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-blue-400"></div>
+              
+              <!-- Mock server cluster display -->
+              <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#243454]">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Zone-A Cluster Online</span>
+                </div>
+                <span class="text-[10px] text-blue-400 font-mono">100% SLA</span>
+              </div>
+
+              <!-- Illustration server rack nodes -->
+              <div class="space-y-4">
+                <div class="p-4 bg-[#0B1220] border border-[#243454] rounded-xl flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <i data-lucide="server" class="w-5 h-5 text-blue-400"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-white">Node #011 (Standard-S1)</p>
+                      <p class="text-[10px] text-slate-500">CPU: 4 Cores | Memory: 8GB</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-4 bg-[#0B1220] border border-[#243454] rounded-xl flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-white">Node #012 (Premium-P2)</p>
+                      <p class="text-[10px] text-slate-500">CPU: 16 Cores | Memory: 64GB</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-4 bg-[#0B1220] border border-[#243454] rounded-xl flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <i data-lucide="database" class="w-5 h-5 text-blue-400"></i>
+                    <div>
+                      <p class="text-xs font-semibold text-white">Node #013 (DB-Dedicated)</p>
+                      <p class="text-[10px] text-slate-500">Storage: 1TB NVMe | Replication</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stats bar -->
+              <div class="grid grid-cols-3 gap-2 mt-6 pt-4 border-t border-[#243454] text-center">
+                <div>
+                  <p class="text-[9px] text-slate-500 uppercase tracking-wider">Bandwidth</p>
+                  <p class="text-xs font-bold text-white font-mono">10 Gbps</p>
+                </div>
+                <div>
+                  <p class="text-[9px] text-slate-500 uppercase tracking-wider">Uptime</p>
+                  <p class="text-xs font-bold text-emerald-400 font-mono">99.999%</p>
+                </div>
+                <div>
+                  <p class="text-[9px] text-slate-500 uppercase tracking-wider">Provision</p>
+                  <p class="text-xs font-bold text-white font-mono">&lt; 10s</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Hosting Features Section -->
+      <section id="features" class="py-20 max-w-7xl mx-auto px-6 border-b border-[#243454] w-full">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+          <h2 class="text-3xl md:text-4xl font-bold text-white">Engineered for Maximum Reliability</h2>
+          <p class="text-slate-400">
+            Our cloud nodes provide enterprise grade redundancy, automatic replication, and secure API control out of the box.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <div class="premium-card p-8 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Ultra-Fast Provisioning</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Launch server configurations in less than ten seconds. Our state-of-the-art templates and automated systems build machines instantly.
+            </p>
+          </div>
+
+          <div class="premium-card p-8 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Enterprise Security</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Advanced firewalls, DDoS filtering, automated encryption layers, and dedicated security configurations preserve data integrity.
+            </p>
+          </div>
+
+          <div class="premium-card p-8 space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-blue-400">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Global CDN Integration</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Route requests through optimized local clusters to guarantee minimum delay and flawless content delivery globally.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Pricing Plans Section -->
+      <section id="plans" class="py-20 max-w-7xl mx-auto px-6 border-b border-[#243454] w-full">
+        <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+          <h2 class="text-3xl md:text-4xl font-bold text-white">Subscription Cloud Plans</h2>
+          <p class="text-slate-400">
+            Select the cloud server blueprint designed for your scale. No hidden fees or baseline hardware overcharges.
+          </p>
+        </div>
+
+        <!-- Render Container (Populated via JS dynamically or fallback) -->
+        <div id="plans-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Fallback hardcoded original plans for the initial experience or when empty -->
+          <div class="premium-card premium-card-hover p-8 flex flex-col justify-between h-full">
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <span class="text-xs uppercase font-mono tracking-widest text-[#60a5fa] font-bold bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Micro Node</span>
+                <span class="text-xs text-slate-400">Standard</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Cloud Starter</h3>
+              <p class="text-slate-400 text-sm mb-6">Perfect for simple apps, staging instances, or minor development databases.</p>
+              
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-4xl font-extrabold text-white">$5.00</span>
+                <span class="text-slate-500 text-sm">/ mo</span>
+              </div>
+
+              <ul class="space-y-3.5 mb-8 text-sm text-slate-300">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>1 vCPU Core</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>2 GB RAM</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>25 GB SSD Storage</span>
+                </li>
+                <li class="flex items-center gap-2 text-slate-500 line-through">
+                  <i data-lucide="x" class="w-4 h-4 text-rose-500 shrink-0"></i>
+                  <span>Dedicated IP address</span>
+                </li>
+              </ul>
+            </div>
+            <a href="/dashboard.html?tab=buy-plans" class="btn-primary w-full py-3.5 text-center block text-sm">Deploy Now</a>
+          </div>
+
+          <div class="premium-card premium-card-hover p-8 flex flex-col justify-between h-full border-blue-500/40 relative">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 text-[10px] font-bold font-mono text-white bg-blue-600 rounded-full uppercase tracking-widest">Most Popular</div>
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <span class="text-xs uppercase font-mono tracking-widest text-[#60a5fa] font-bold bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">Pro Server</span>
+                <span class="text-xs text-blue-400">Scale</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Enterprise Plus</h3>
+              <p class="text-slate-400 text-sm mb-6">Built for production API routes, traffic scaling, and database clusters.</p>
+              
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-4xl font-extrabold text-white">$24.00</span>
+                <span class="text-slate-500 text-sm">/ mo</span>
+              </div>
+
+              <ul class="space-y-3.5 mb-8 text-sm text-slate-300">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>4 vCPU Cores</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>8 GB RAM</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>100 GB NVMe Storage</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Dedicated IP address</span>
+                </li>
+              </ul>
+            </div>
+            <a href="/dashboard.html?tab=buy-plans" class="btn-primary w-full py-3.5 text-center block text-sm shadow-blue-500/20 shadow-lg">Deploy Now</a>
+          </div>
+
+          <div class="premium-card premium-card-hover p-8 flex flex-col justify-between h-full">
+            <div>
+              <div class="flex justify-between items-center mb-6">
+                <span class="text-xs uppercase font-mono tracking-widest text-[#60a5fa] font-bold bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">High Performance</span>
+                <span class="text-xs text-slate-400">Ultimate</span>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-2">Dedicated Peak</h3>
+              <p class="text-slate-400 text-sm mb-6">Complete dedicated physical compute, supreme memory bandwidth and NVMe replication.</p>
+              
+              <div class="flex items-baseline gap-1 mb-8">
+                <span class="text-4xl font-extrabold text-white">$89.00</span>
+                <span class="text-slate-500 text-sm">/ mo</span>
+              </div>
+
+              <ul class="space-y-3.5 mb-8 text-sm text-slate-300">
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>16 Dedicated Cores</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>64 GB High-Bandwidth RAM</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>1 TB Dedicated NVMe RAID</span>
+                </li>
+                <li class="flex items-center gap-2">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Multi-Zone Active Replication</span>
+                </li>
+              </ul>
+            </div>
+            <a href="/dashboard.html?tab=buy-plans" class="btn-primary w-full py-3.5 text-center block text-sm">Deploy Now</a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="py-20 max-w-4xl mx-auto px-6 border-b border-[#243454] w-full">
+        <div class="text-center mb-16 space-y-4">
+          <h2 class="text-3xl font-bold text-white">Frequently Asked Questions</h2>
+          <p class="text-slate-400">Everything you need to know about our cloud environments and clusters.</p>
+        </div>
+
+        <div class="space-y-4">
+          
+          <div class="premium-card p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">How fast are virtual nodes provisioned?</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Normally under ten seconds. The moment you verify payment or select a blueprint, our automated cluster scheduler triggers the VM build.
+            </p>
+          </div>
+
+          <div class="premium-card p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">Can I upgrade or downgrade plans seamlessly?</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Yes, absolutely. Our system supports hot-plug CPU and memory scale adjustments. Simply adjust your plan through your server console tab.
+            </p>
+          </div>
+
+          <div class="premium-card p-6">
+            <h3 class="text-lg font-semibold text-white mb-2">Do you provide real-time status and telemetry?</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Yes. Each user has full command over active resource monitoring, CPU utilization metrics, backup triggers, and connection records inside their dashboard.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Footer Section -->
+      <footer class="bg-[#0B1220] border-t border-[#243454] py-12 w-full">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+          
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center">
+              <span class="font-bold text-base text-white">C</span>
+            </div>
+            <div>
+              <span class="font-bold text-base text-white tracking-tight">CloudFlow</span>
+              <span class="text-[8px] text-slate-500 font-mono tracking-widest uppercase block">Enterprise Cloud Systems</span>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500">
+            &copy; 2026 CloudFlow Hosting Systems. All rights reserved. Built for secure high-availability deployments.
+          </p>
+
+          <div class="flex items-center gap-6 text-sm text-slate-400">
+            <a href="#features" class="hover:text-white transition">Features</a>
+            <a href="#plans" class="hover:text-white transition">Plans</a>
+            <a href="#faq" class="hover:text-white transition">FAQ</a>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/landing.ts"></script>
+  </body>
+</html>

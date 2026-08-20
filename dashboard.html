@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Console Hub — CloudFlow</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="min-h-screen text-slate-100 bg-[#0B1220] transition-colors duration-300 overflow-x-hidden bg-subtle-grid select-none">
+
+    <!-- Hamburger Overlay -->
+    <div id="hamburger-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+    <!-- Hamburger Sidebar Drawer (Solid premium blue, slides from left) -->
+    <div id="hamburger-sidebar" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#16213E] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between py-6 px-5 border-r border-[#243454]">
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-6 border-b border-[#243454]">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg">
+              <span class="font-bold text-base text-white">C</span>
+            </div>
+            <span class="font-bold text-lg text-white tracking-tight">CloudFlow</span>
+          </div>
+          <button id="hamburger-close" class="text-slate-400 hover:text-white transition duration-300">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="space-y-2">
+          <button 
+            data-tab="dashboard" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-sm font-semibold transition-all duration-300 sidebar-btn text-slate-400 hover:text-white hover:bg-[#243454] group relative text-left"
+          >
+            <i data-lucide="layout-dashboard" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Dashboard</span>
+            <div class="absolute right-0 w-1 h-5 bg-blue-500 rounded-l opacity-0 active-indicator transition-opacity duration-300"></div>
+          </button>
+
+          <button 
+            data-tab="my-servers" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-sm font-semibold transition-all duration-300 sidebar-btn text-slate-400 hover:text-white hover:bg-[#243454] group relative text-left"
+          >
+            <i data-lucide="server" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>My Servers</span>
+            <div class="absolute right-0 w-1 h-5 bg-blue-500 rounded-l opacity-0 active-indicator transition-opacity duration-300"></div>
+          </button>
+
+          <button 
+            data-tab="buy-plans" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-sm font-semibold transition-all duration-300 sidebar-btn text-slate-400 hover:text-white hover:bg-[#243454] group relative text-left"
+          >
+            <i data-lucide="shopping-cart" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Plans</span>
+            <div class="absolute right-0 w-1 h-5 bg-blue-500 rounded-l opacity-0 active-indicator transition-opacity duration-300"></div>
+          </button>
+
+          <button 
+            data-tab="notifications" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-sm font-semibold transition-all duration-300 sidebar-btn text-slate-400 hover:text-white hover:bg-[#243454] group relative text-left"
+          >
+            <i data-lucide="bell" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Notifications</span>
+            <span id="bell-badge" class="hidden absolute right-4 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded text-[9px] bg-blue-600 border border-blue-500 text-white font-bold leading-none">0</span>
+            <div class="absolute right-0 w-1 h-5 bg-blue-500 rounded-l opacity-0 active-indicator transition-opacity duration-300"></div>
+          </button>
+
+          <button 
+            data-tab="profile" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-sm font-semibold transition-all duration-300 sidebar-btn text-slate-400 hover:text-white hover:bg-[#243454] group relative text-left"
+          >
+            <i data-lucide="user" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Profile</span>
+            <div class="absolute right-0 w-1 h-5 bg-blue-500 rounded-l opacity-0 active-indicator transition-opacity duration-300"></div>
+          </button>
+
+          <button 
+            data-tab="settings" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-sm font-semibold transition-all duration-300 sidebar-btn text-slate-400 hover:text-white hover:bg-[#243454] group relative text-left"
+          >
+            <i data-lucide="settings" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Settings</span>
+            <div class="absolute right-0 w-1 h-5 bg-blue-500 rounded-l opacity-0 active-indicator transition-opacity duration-300"></div>
+          </button>
+
+          <div id="admin-link-container" class="pt-4 border-t border-[#243454] mt-4">
+            <!-- Populated dynamically if admin -->
+          </div>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-6 border-t border-[#243454]">
+        <a 
+          href="/logout.html" 
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-rose-500/10 hover:text-rose-400 text-sm font-semibold border border-transparent transition-all duration-300"
+        >
+          <i data-lucide="log-out" class="w-4.5 h-4.5"></i>
+          <span>Logout Account</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Wrapper (Vertical Flow) -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+      
+      <!-- Fixed Top Navigation Bar -->
+      <nav class="sticky top-0 w-full border-b border-[#243454] bg-[#0B1220]/90 backdrop-blur-md py-4 z-30 transition-all">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          
+          <div class="flex items-center gap-4">
+            <!-- THREE-LINE Hamburger button -->
+            <button id="hamburger-btn" class="w-9 h-9 rounded-lg bg-[#16213E] border border-[#243454] flex items-center justify-center text-slate-400 hover:text-white transition duration-300">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Logo & Brand Name -->
+            <a href="/index.html" class="flex items-center gap-3 group">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+                <span class="font-extrabold text-xl text-white tracking-tighter">C</span>
+              </div>
+              <div>
+                <span class="font-bold text-lg tracking-tight text-white block">CloudFlow</span>
+                <span class="text-[9px] text-[#60a5fa] font-mono tracking-widest uppercase block -mt-1">Console Hub</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Controls, notification trigger & avatar -->
+          <div class="flex items-center gap-4">
+            <!-- Simple notifications trigger -->
+            <button onclick="document.querySelector('.sidebar-btn[data-tab=\'notifications\']').click();" class="w-9 h-9 rounded-lg bg-[#16213E] border border-[#243454] flex items-center justify-center text-slate-400 hover:text-white transition duration-300 relative">
+              <span id="bell-badge-top" class="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-500 rounded-full hidden"></span>
+              <i data-lucide="bell" class="w-4.5 h-4.5"></i>
+            </button>
+
+            <!-- User Profile Avatar Card -->
+            <div class="flex items-center gap-3 border-l border-[#243454] pl-4">
+              <button onclick="document.querySelector('.sidebar-btn[data-tab=\'profile\']').click();" class="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/30 text-[#60a5fa] flex items-center justify-center font-bold text-sm user-avatar-initial hover:bg-blue-600/30 transition-all">
+                U
+              </button>
+              <div class="hidden sm:block text-left">
+                <span class="text-xs font-bold text-white block leading-tight user-handle">User</span>
+                <span class="text-[10px] text-slate-500 block leading-none user-email">user@mail.com</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </nav>
+
+      <!-- Main Stage Container -->
+      <main class="flex-grow max-w-7xl w-full mx-auto p-6 md:p-8 flex flex-col min-w-0">
+        <!-- Dynamic Content Stage -->
+        <div class="flex-grow p-0 relative">
+          
+          <!-- ==================== DASHBOARD HOME TAB ==================== -->
+          <section id="view-dashboard" class="hidden view-section space-y-8 opacity-0 translate-y-4 transition-all duration-300">
+            <div>
+              <h1 class="text-2xl font-bold text-white">Console Infrastructure Map</h1>
+              <p class="text-slate-400 text-xs mt-1">Real-time indicators of server nodes and allocated slot parameters.</p>
+            </div>
+
+            <!-- Counts Grid Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              
+              <!-- Total Servers -->
+              <div class="premium-card p-5 flex items-center gap-4 relative overflow-hidden border-[#243454]">
+                <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="server" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500 uppercase font-mono tracking-wider block">Total Servers</span>
+                  <span id="count-total" class="text-2xl font-bold text-white block mt-0.5">0</span>
+                </div>
+              </div>
+
+              <!-- Pending Servers -->
+              <div class="premium-card p-5 flex items-center gap-4 relative overflow-hidden border-[#243454]">
+                <div class="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/20 text-yellow-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500 uppercase font-mono tracking-wider block">Pending</span>
+                  <span id="count-pending" class="text-2xl font-bold text-white block mt-0.5">0</span>
+                </div>
+              </div>
+
+              <!-- Approved Servers -->
+              <div class="premium-card p-5 flex items-center gap-4 relative overflow-hidden border-[#243454]">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500 uppercase font-mono tracking-wider block">Active Nodes</span>
+                  <span id="count-approved" class="text-2xl font-bold text-white block mt-0.5">0</span>
+                </div>
+              </div>
+
+              <!-- Rejected Servers -->
+              <div class="premium-card p-5 flex items-center gap-4 relative overflow-hidden border-[#243454]">
+                <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-[10px] text-slate-500 uppercase font-mono tracking-wider block">Rejected</span>
+                  <span id="count-rejected" class="text-2xl font-bold text-white block mt-0.5">0</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Split Bottom Pane -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+              
+              <!-- Recent Orders -->
+              <div class="lg:col-span-2 premium-card p-6 border-[#243454]">
+                <div class="flex justify-between items-center mb-6">
+                  <h3 class="font-bold text-white text-base">Recent Deployments</h3>
+                  <button onclick="document.querySelector('.sidebar-btn[data-tab=\\'my-servers\\']').click();" class="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1 transition">
+                    View All
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="overflow-x-auto w-full">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-[#243454] text-[10px] uppercase tracking-wider text-slate-500 font-mono">
+                        <th class="pb-3 font-semibold text-slate-400">Server Name</th>
+                        <th class="pb-3 font-semibold text-slate-400">Blueprint</th>
+                        <th class="pb-3 font-semibold text-slate-400">Monthly Rate</th>
+                        <th class="pb-3 font-semibold text-slate-400">Node Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recent-orders-container" class="divide-y divide-[#243454]/45">
+                      <!-- Rendered by JS -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Latest Notification Column -->
+              <div class="premium-card p-6 border-[#243454]">
+                <h3 class="font-bold text-white text-base mb-6">Latest Node Log</h3>
+                <div id="latest-notification-box">
+                  <!-- Handled by JS -->
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ==================== MY SERVERS TAB ==================== -->
+          <section id="view-my-servers" class="hidden view-section space-y-8 opacity-0 translate-y-4 transition-all duration-300">
+            <div>
+              <h1 class="text-2xl font-bold text-white">Active Server Nodes</h1>
+              <p class="text-slate-400 text-xs mt-1">Access virtual shells, panel logins, and system configurations.</p>
+            </div>
+
+            <div id="my-servers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Grid filled dynamically by JS -->
+            </div>
+          </section>
+
+          <!-- ==================== BUY PLANS TAB ==================== -->
+          <section id="view-buy-plans" class="hidden view-section space-y-8 opacity-0 translate-y-4 transition-all duration-300">
+            <div>
+              <h1 class="text-2xl font-bold text-white">Cloud Server Plans</h1>
+              <p class="text-slate-400 text-xs mt-1">Acquire dedicated enterprise-grade virtualization slots instantly.</p>
+            </div>
+
+            <div id="buy-plans-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Grid filled dynamically by JS -->
+            </div>
+          </section>
+
+          <!-- ==================== NOTIFICATIONS TAB ==================== -->
+          <section id="view-notifications" class="hidden view-section space-y-8 opacity-0 translate-y-4 transition-all duration-300">
+            <div class="flex justify-between items-center gap-4 flex-wrap">
+              <div>
+                <h1 class="text-2xl font-bold text-white">System Logs</h1>
+                <p class="text-slate-400 text-xs mt-1">History of order states, node approvals, and server notifications.</p>
+              </div>
+              <button id="clear-notifications-btn" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-[#16213E] border border-[#243454] text-slate-300 hover:text-white text-xs font-semibold transition duration-300">
+                Clear All Logs
+              </button>
+            </div>
+
+            <div id="notifications-list" class="space-y-4 max-w-3xl">
+              <!-- Handled in JS -->
+            </div>
+          </section>
+
+          <!-- ==================== PROFILE TAB ==================== -->
+          <section id="view-profile" class="hidden view-section space-y-8 opacity-0 translate-y-4 transition-all duration-300">
+            <div>
+              <h1 class="text-2xl font-bold text-white">Operator Profile</h1>
+              <p class="text-slate-400 text-xs mt-1">Modify account variables and security passcodes.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+              
+              <!-- Quick Info / Profile Card -->
+              <div class="premium-card p-6 border-[#243454] text-center">
+                <div class="w-20 h-20 rounded-2xl bg-blue-600/20 border border-blue-500/30 text-blue-400 flex items-center justify-center font-bold text-2xl mx-auto mb-4 user-avatar-initial">
+                  U
+                </div>
+                <h3 class="text-lg font-bold text-white user-handle">User</h3>
+                <span class="text-xs text-slate-500 font-mono user-email">user@mail.com</span>
+
+                <div class="mt-6 pt-6 border-t border-[#243454] text-left space-y-4">
+                  <div class="flex justify-between text-xs">
+                    <span class="text-slate-500">Security Clearance</span>
+                    <span class="text-emerald-400 font-bold">Standard Operator</span>
+                  </div>
+                  <div class="flex justify-between text-xs">
+                    <span class="text-slate-500">Database Role</span>
+                    <span class="text-blue-400 font-mono">Operator</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Edit profile / credentials forms -->
+              <div class="lg:col-span-2 space-y-8">
+                
+                <!-- General profile details -->
+                <div class="premium-card p-6 border-[#243454]">
+                  <h3 class="font-bold text-white text-base mb-6">Profile Details</h3>
+
+                  <div id="profile-error" class="hidden mb-4 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-xs"></div>
+                  <div id="profile-success" class="hidden mb-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs"></div>
+
+                  <form id="profile-edit-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                      <label for="profile-username" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Username Handle</label>
+                      <input 
+                        type="text" 
+                        id="profile-username"
+                        required
+                        class="w-full px-4 py-3 premium-input text-white text-sm"
+                      />
+                    </div>
+
+                    <div class="space-y-2">
+                      <label for="profile-email" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Email Address</label>
+                      <input 
+                        type="email" 
+                        id="profile-email"
+                        required
+                        class="w-full px-4 py-3 premium-input text-white text-sm"
+                      />
+                    </div>
+
+                    <button type="submit" class="md:col-span-2 w-fit px-6 py-3 btn-primary text-xs ml-auto">
+                      Save Profile Parameters
+                    </button>
+                  </form>
+                </div>
+
+                <!-- Password change form -->
+                <div class="premium-card p-6 border-[#243454]">
+                  <h3 class="font-bold text-white text-base mb-6">Modify Security Key</h3>
+
+                  <div id="password-error" class="hidden mb-4 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-xs"></div>
+                  <div id="password-success" class="hidden mb-4 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs"></div>
+
+                  <form id="password-change-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div class="space-y-2">
+                        <label for="current-password" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Current Key</label>
+                        <input 
+                          type="password" 
+                          id="current-password"
+                          required
+                          placeholder="••••••••"
+                          class="w-full px-4 py-3 premium-input text-white text-sm"
+                        />
+                      </div>
+
+                      <div class="space-y-2">
+                        <label for="new-password" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">New Secret Key</label>
+                        <input 
+                          type="password" 
+                          id="new-password"
+                          required
+                          placeholder="••••••••"
+                          class="w-full px-4 py-3 premium-input text-white text-sm"
+                        />
+                      </div>
+
+                      <div class="space-y-2">
+                        <label for="confirm-new-password" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Verify New Key</label>
+                        <input 
+                          type="password" 
+                          id="confirm-new-password"
+                          required
+                          placeholder="••••••••"
+                          class="w-full px-4 py-3 premium-input text-white text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    <button type="submit" class="w-fit px-6 py-3 btn-primary text-xs ml-auto">
+                      Update Passcode Key
+                    </button>
+                  </form>
+                </div>
+
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ==================== SETTINGS TAB ==================== -->
+          <section id="view-settings" class="hidden view-section space-y-8 opacity-0 translate-y-4 transition-all duration-300">
+            <div>
+              <h1 class="text-2xl font-bold text-white">System Settings</h1>
+              <p class="text-slate-400 text-xs mt-1">Configure security keys, developer parameters, and SLA notifications.</p>
+            </div>
+
+            <div class="max-w-3xl space-y-8">
+              
+              <!-- API Credentials management card -->
+              <div class="premium-card p-6 border-[#243454] space-y-6">
+                <div>
+                  <h3 class="font-bold text-white text-base">Developer API Access</h3>
+                  <p class="text-slate-400 text-xs mt-1">Generate programmatic access tokens to manage your cloud clusters via CLI.</p>
+                </div>
+
+                <div class="p-4 bg-[#0F172A] border border-[#243454] rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                  <div class="font-mono text-xs text-slate-300 break-all select-all py-1">
+                    cf_live_token_71362e92097ca1f9b3
+                  </div>
+                  <button onclick="navigator.clipboard.writeText('cf_live_token_71362e92097ca1f9b3'); alert('Programmatic access token copied to clipboard!');" class="px-4 py-2 bg-[#16213E] hover:bg-[#1D2A4A] border border-[#243454] text-xs font-semibold rounded-lg text-white transition shrink-0">
+                    Copy Token
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+
+    <!-- Purchase Confirmation Modal (Premium Solid style) -->
+    <div id="purchase-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
+      <div class="premium-card p-8 rounded-2xl max-w-md w-full border-[#243454] shadow-2xl relative overflow-hidden">
+        
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
+
+        <h3 class="text-xl font-bold mb-1 flex items-center gap-2 text-white">
+          <i data-lucide="shopping-cart" class="w-5.5 h-5.5 text-blue-400"></i>
+          Deploy Cloud Blueprint
+        </h3>
+        <p class="text-slate-400 text-xs mb-6 leading-relaxed">Assign a unique name for your host node and request immediate routing schedule clearance.</p>
+
+        <form id="confirm-purchase-form" class="space-y-5">
+          <div class="space-y-1.5 p-4 rounded-xl bg-[#0F172A] border border-[#243454] flex justify-between items-center text-xs">
+            <span class="text-slate-500">Selected Blueprint:</span>
+            <span id="modal-plan-name" class="font-bold text-white">PLAN_NAME</span>
+          </div>
+
+          <div class="space-y-1.5 p-4 rounded-xl bg-[#0F172A] border border-[#243454] flex justify-between items-center text-xs">
+            <span class="text-slate-500">Subscription Rate:</span>
+            <span id="modal-plan-price" class="font-bold text-blue-400">PLAN_PRICE</span>
+          </div>
+
+          <!-- Coupon Code Section -->
+          <div class="space-y-2">
+            <label for="purchase-coupon-code" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Discount Coupon</label>
+            <div class="flex gap-2">
+              <input 
+                type="text" 
+                id="purchase-coupon-code"
+                placeholder="PROMO10"
+                class="flex-1 px-4 py-2.5 premium-input text-white text-sm"
+              />
+              <button 
+                type="button"
+                id="apply-coupon-btn"
+                class="px-4 py-2 bg-[#16213E] hover:bg-[#1D2A4A] border border-[#243454] text-xs font-bold rounded-xl text-white transition duration-300 shrink-0"
+              >
+                Apply
+              </button>
+            </div>
+            <p id="coupon-feedback" class="text-[11px] font-semibold hidden"></p>
+          </div>
+
+          <!-- Final price container -->
+          <div id="modal-final-price-container" class="hidden space-y-1.5 p-4 rounded-xl bg-[#052e16]/20 border border-emerald-500/20 flex justify-between items-center text-xs">
+            <span class="text-slate-300">Final Discounted Rate:</span>
+            <span id="modal-final-price" class="font-bold text-emerald-400">PLAN_PRICE</span>
+          </div>
+
+          <div class="space-y-2">
+            <label for="purchase-server-name" class="text-xs font-semibold text-slate-300 uppercase tracking-wider block">Custom Server Name</label>
+            <input 
+              type="text" 
+              id="purchase-server-name"
+              required
+              placeholder="my-db-node"
+              class="w-full px-4 py-3 premium-input text-white text-sm"
+            />
+            <p class="text-[10px] text-slate-500 italic">Name identifier used on admin verification tables.</p>
+          </div>
+
+          <div class="flex gap-4 pt-2">
+            <button 
+              type="button" 
+              id="cancel-purchase"
+              class="flex-1 py-3 rounded-xl bg-[#0F172A] hover:bg-[#16213E] border border-[#243454] text-slate-300 text-xs font-semibold transition duration-300"
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit"
+              class="flex-1 py-3 btn-primary text-xs"
+            >
+              Deploy Node
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <script type="module" src="/src/dashboard.ts"></script>
+  </body>
+</html>

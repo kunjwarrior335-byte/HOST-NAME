@@ -1,0 +1,6 @@
+{
+  "name": "Hosting Site",
+  "description": "A high-performance premium hosting platform with glassmorphism UI, server purchase pipelines, and an integrated admin control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

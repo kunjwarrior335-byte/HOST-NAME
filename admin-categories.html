@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Categories — CloudFlow</title>
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body class="min-h-screen text-slate-100 bg-[#0B1220] transition-colors duration-300 overflow-x-hidden bg-subtle-grid select-none">
+
+    <!-- Hamburger Overlay -->
+    <div id="hamburger-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+    <!-- Hamburger Sidebar Drawer (Solid premium blue, slides from left) -->
+    <div id="hamburger-sidebar" class="fixed top-0 left-0 h-full w-80 max-w-[85vw] bg-[#16213E] z-50 transform -translate-x-full transition-transform duration-300 ease-in-out flex flex-col justify-between py-6 px-5 border-r border-[#243454]">
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-6 border-b border-[#243454]">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg">
+              <span class="font-bold text-base text-white">C</span>
+            </div>
+            <span class="font-bold text-lg text-white tracking-tight">CloudFlow</span>
+          </div>
+          <button id="hamburger-close" class="text-slate-400 hover:text-white transition duration-300">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <nav class="space-y-2">
+          <!-- Overview -->
+          <a 
+            href="/admin.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-dashboard"
+          >
+            <i data-lucide="layout-dashboard" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Overview</span>
+          </a>
+
+          <!-- Orders -->
+          <a 
+            href="/admin-orders.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-orders"
+          >
+            <i data-lucide="shopping-cart" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Orders</span>
+          </a>
+
+          <!-- Create Plan -->
+          <a 
+            href="/admin-plans.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-plans"
+          >
+            <i data-lucide="plus" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Create Plan</span>
+          </a>
+
+          <!-- Categories -->
+          <a 
+            href="/admin-categories.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-blue-500/30 bg-blue-600/20 text-white text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-categories"
+          >
+            <i data-lucide="folder-kanban" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Categories</span>
+          </a>
+
+          <!-- Users -->
+          <a 
+            href="/admin-users.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-users"
+          >
+            <i data-lucide="users" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Users</span>
+          </a>
+
+          <!-- Coupons -->
+          <a 
+            href="/admin-coupons.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-coupons"
+          >
+            <i data-lucide="tag" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Coupons</span>
+          </a>
+
+          <!-- Settings -->
+          <a 
+            href="/admin-settings.html" 
+            class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl border border-transparent text-slate-400 hover:text-white hover:bg-[#243454] text-sm font-semibold transition-all duration-300 group relative flex text-left"
+            id="menu-settings"
+          >
+            <i data-lucide="settings" class="w-4.5 h-4.5 text-[#60a5fa]"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="space-y-3 pt-6 border-t border-[#243454]">
+        <a 
+          href="/dashboard.html" 
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 font-bold text-xs transition duration-300 border border-blue-500/10"
+        >
+          <i data-lucide="server" class="w-4.5 h-4.5"></i>
+          <span>User Dashboard</span>
+        </a>
+        <a 
+          href="/logout.html" 
+          class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-rose-500/10 hover:text-rose-400 text-sm font-semibold border border-transparent transition-all duration-300"
+        >
+          <i data-lucide="log-out" class="w-4.5 h-4.5"></i>
+          <span>Logout Account</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Main Wrapper (Vertical Flow) -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+      
+      <!-- Fixed Top Navigation Bar -->
+      <nav class="sticky top-0 w-full border-b border-[#243454] bg-[#0B1220]/90 backdrop-blur-md py-4 z-30 transition-all">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+            <!-- THREE-LINE Hamburger button -->
+            <button id="hamburger-btn" class="w-9 h-9 rounded-lg bg-[#16213E] border border-[#243454] flex items-center justify-center text-slate-400 hover:text-white transition duration-300">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Logo & Brand Name -->
+            <a href="/admin.html" class="flex items-center gap-3 group">
+              <div id="logo-badge" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+                <span id="logo-char" class="font-extrabold text-xl text-white tracking-tighter">C</span>
+              </div>
+              <div>
+                <span id="site-name" class="font-bold text-lg tracking-tight text-white block">CloudFlow</span>
+                <span id="site-tagline" class="text-[9px] text-[#60a5fa] font-mono tracking-widest uppercase block -mt-1">Admin Panel</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Controls, notification trigger, avatar -->
+          <div class="flex items-center gap-4">
+
+            <!-- User Profile Avatar Card -->
+            <div class="flex items-center gap-3 border-l border-[#243454] pl-4">
+              <div class="w-9 h-9 rounded-lg bg-blue-600/20 border border-blue-500/30 text-[#60a5fa] flex items-center justify-center font-bold text-sm">
+                A
+              </div>
+              <div class="hidden sm:block text-left">
+                <span id="header-admin-name" class="text-xs font-bold text-white block leading-tight">Administrator</span>
+                <span id="header-admin-email" class="text-[9px] text-[#60a5fa] font-mono block leading-none">admin@gmail.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main Stage Container -->
+      <main class="flex-grow max-w-7xl w-full mx-auto p-6 md:p-8 flex flex-col min-w-0">
+        
+        <!-- Content Page Area -->
+        <div class="flex-grow p-0 relative space-y-8">
+          
+          <!-- Banner Title -->
+          <div>
+            <h1 class="text-2xl font-bold text-white tracking-tight">Virtual Category Management</h1>
+            <p class="text-slate-400 text-xs mt-1">Organize cluster types, game host systems, dedicated server varieties, and virtual categories. Starting clean and empty by default.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            
+            <!-- Left Col: Create Category Card -->
+            <div class="premium-card p-6 border-[#243454] space-y-4">
+              <h3 class="font-bold text-white text-xs uppercase tracking-wider font-mono">New Category Node</h3>
+              
+              <form id="create-category-form" class="space-y-4">
+                <div class="space-y-1.5">
+                  <label for="category-name" class="text-xs font-semibold text-slate-300 uppercase block">Category Name</label>
+                  <input 
+                    type="text" 
+                    id="category-name" 
+                    placeholder="e.g. Minecraft Cloud Server"
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white text-sm"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="category-description" class="text-xs font-semibold text-slate-300 uppercase block">Short Description</label>
+                  <textarea 
+                    id="category-description" 
+                    rows="3"
+                    placeholder="Brief details about clusters or systems grouped inside..."
+                    required
+                    class="w-full px-4 py-2.5 premium-input text-white text-sm resize-none"
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit"
+                  class="w-full py-3 btn-primary text-xs flex items-center justify-center gap-2 shadow-blue-500/10"
+                >
+                  <i data-lucide="plus-circle" class="w-4.5 h-4.5"></i>
+                  <span>Create Category Node</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right 2 Cols: Active Categories Table/Grid -->
+            <div class="lg:col-span-2 premium-card p-6 border-[#243454] space-y-6">
+              <h3 class="font-bold text-white text-base">Active Categories Registry</h3>
+              
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="categories-grid-container">
+                <!-- Dynamically loaded via Javascript -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+
+    <!-- Edit Category Modal -->
+    <div id="edit-category-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm items-center justify-center p-4">
+      <div class="premium-card p-8 rounded-2xl max-w-sm w-full border-[#243454] shadow-2xl relative overflow-hidden">
+        
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
+
+        <h3 class="text-lg font-bold mb-1 flex items-center gap-2 text-white">
+          <i data-lucide="edit" class="w-5 h-5 text-blue-400"></i>
+          Modify Category Node
+        </h3>
+        <p class="text-slate-400 text-xs mb-6">Modify Category Name or Slogans below.</p>
+
+        <form id="edit-category-form" class="space-y-4">
+          <input type="hidden" id="edit-cat-id" />
+
+          <div class="space-y-1.5">
+            <label for="edit-cat-name" class="text-xs font-semibold text-slate-300 uppercase block">Category Name</label>
+            <input 
+              type="text" 
+              id="edit-cat-name" 
+              required
+              class="w-full px-4 py-2.5 premium-input text-white text-sm"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="edit-cat-desc" class="text-xs font-semibold text-slate-300 uppercase block">Description</label>
+            <textarea 
+              id="edit-cat-desc" 
+              rows="3"
+              required
+              class="w-full px-4 py-2.5 premium-input text-white text-sm resize-none"
+            ></textarea>
+          </div>
+
+          <div class="flex gap-3 pt-2">
+            <button 
+              type="button" 
+              id="cancel-edit-category"
+              class="flex-1 py-2.5 rounded-xl bg-[#0F172A] hover:bg-[#16213E] border border-[#243454] text-slate-300 text-xs font-semibold transition"
+            >
+              Cancel
+            </button>
+            <button 
+              type="submit"
+              class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs hover:shadow-[0_0_15px_rgba(59,130,246,0.3)] transition"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- Script Entrypoint -->
+    <script type="module" src="/src/admin-categories.ts"></script>
+  </body>
+</html>
